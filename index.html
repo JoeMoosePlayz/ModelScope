@@ -1,26 +1,184 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a10"><meta name="description" content="Explore and compare AI models across providers."><title>ModelScope — AI model directory</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f2">
+<meta name="description" content="A friendly guide to AI models. Compare companies, context windows, capabilities, and prices.">
+<title>ModelScope — Find the right AI model</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
 <style>
-:root{color-scheme:dark;--bg:#090a10;--panel:#121521;--line:#292e40;--muted:#969db2;--text:#f4f4fb;--purple:#b5a0ff;--green:#80e2ae}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#30244c,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}.shell{max-width:1200px;margin:auto;padding:0 26px}header{height:72px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:19px;display:flex;gap:10px;align-items:center}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#b5a0ff,#68c9ee);display:grid;place-items:center;color:#100d19}.nav{display:flex;gap:24px;color:var(--muted);font-size:13px}.status{font-size:12px;color:var(--green)}.hero{padding:64px 0 30px;max-width:740px}.eyebrow{color:var(--purple);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(40px,6vw,62px);line-height:1.04;letter-spacing:-2.5px;margin:14px 0}.hero h1 span{background:linear-gradient(90deg,#c6b6ff,#7edcf1);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 38px}.stat{border:1px solid #ffffff17;background:#ffffff08;border-radius:13px;padding:15px 18px}.stat b{font-size:23px;display:block}.stat span{color:var(--muted);font-size:12px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:13px}.search{flex:1;min-width:210px}.search input,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:white;padding:12px;outline:none}.search input:focus,select:focus{border-color:var(--purple)}select{width:auto;min-width:145px}.tabs{display:flex;gap:7px;overflow:auto;padding:0 0 15px}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 13px;border-radius:99px;white-space:nowrap;cursor:pointer;font-size:12px}.tab.active,.tab:hover{color:#e4dcff;border-color:#9c83e8;background:#a78bfa20}.heading{display:flex;justify-content:space-between;align-items:center;margin:8px 0 13px}.heading h2{font-size:18px;margin:0}.heading small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#171a27,#10121b);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.card:hover{border-color:#8e79ca}.provider{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--purple);font-weight:800}.card h3{font-size:16px;margin:4px 0;overflow-wrap:anywhere}.desc{font-size:12px;color:var(--muted);min-height:36px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0}.metric{background:#ffffff08;border-radius:8px;padding:8px}.metric b{display:block;font-size:14px}.metric span{font-size:10px;color:var(--muted)}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid #34394c;border-radius:6px;padding:3px 6px;font-size:10px;color:#c1c6d6}.foot{border-top:1px solid #ffffff12;margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}.compare{border:0;background:none;color:var(--purple);cursor:pointer}.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.note{margin:25px 0;padding:15px;border:1px solid #a78bfa40;background:#a78bfa0c;border-radius:12px;color:#c9c5d7;font-size:12px}.comparebar{display:none;position:sticky;bottom:12px;background:#211a35;border:1px solid #806bb9;border-radius:12px;padding:12px 15px;margin-top:15px;align-items:center;justify-content:space-between}.comparebar.show{display:flex}.primary{background:#b5a0ff;color:#100d19;border:0;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:#000b;place-items:center;padding:20px}.modal.show{display:grid}.dialog{width:min(760px,100%);max-height:80vh;overflow:auto;background:#141724;border:1px solid var(--line);border-radius:16px;padding:20px}.dialogtop{display:flex;justify-content:space-between}.dialog table{width:100%;border-collapse:collapse;font-size:12px;margin-top:15px}.dialog td,.dialog th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.dialog th{color:var(--muted)}.close{background:none;border:0;color:white;font-size:23px;cursor:pointer}footer{border-top:1px solid #ffffff15;margin-top:48px;padding:22px 0 32px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.shell{padding:0 16px}.nav{display:none}.hero{padding-top:45px}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:19px}select{flex:1}}
-</style></head><body>
-<header class="shell"><a class="brand" href="#"><span class="logo">M</span>ModelScope</a><nav class="nav"><a href="#directory">Directory</a><a href="#methodology">Methodology</a><a href="https://openrouter.ai/models" target="_blank" rel="noreferrer">Source ↗</a></nav><span class="status" id="status">● Connecting…</span></header>
-<main class="shell"><section class="hero"><div class="eyebrow">The AI model directory</div><h1>Find the right model.<br><span>Know what it can do.</span></h1><p>Explore models across the AI ecosystem. Search, filter, and compare context windows, modalities, and pricing in one place.</p></section>
-<section class="stats"><div class="stat"><b id="count">—</b><span>Models indexed</span></div><div class="stat"><b id="providers">—</b><span>Providers</span></div><div class="stat"><b id="updated">—</b><span>Last refreshed</span></div></section>
-<section id="directory"><div class="toolbar"><div class="search"><input id="q" placeholder="Search models or providers…" aria-label="Search models"></div><select id="provider"><option value="">All providers</option></select><select id="sort"><option value="name">Name A–Z</option><option value="context">Largest context</option><option value="cheap">Lowest input price</option></select></div>
-<div class="tabs" id="tabs"><button class="tab active" data-cat="">All</button><button class="tab" data-cat="reasoning">Reasoning</button><button class="tab" data-cat="coding">Coding</button><button class="tab" data-cat="vision">Vision</button><button class="tab" data-cat="free">Free</button></div>
-<div class="heading"><h2>Explore models</h2><small id="results">Loading catalog…</small></div><div class="grid" id="grid"><div class="empty">Loading live model catalog…</div></div><div class="comparebar" id="comparebar"><span id="comparetext">0 selected</span><button class="primary" id="compareopen">Compare selected</button></div></section>
-<section class="note" id="methodology"><b>Data and methodology.</b> Model metadata, context lengths, modality information, descriptions, and token pricing are fetched from the public OpenRouter catalog. Category chips are heuristic labels inferred from names and metadata, not benchmark results. We do not invent capability scores or rankings; independent leaderboards should be added only when backed by comparable published evaluations. Pricing may change.</section></main>
-<footer class="shell"><span>© 2026 ModelScope · AI model discovery</span><span>Data: <a href="https://openrouter.ai/docs#models" target="_blank" rel="noreferrer">OpenRouter API</a> · <span id="synctime">Waiting for sync</span></span></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="dialogtop"><h2>Model comparison</h2><button class="close" id="close">×</button></div><div id="table"></div></div></div>
+:root{color-scheme:light;--bg:#f7f6f2;--paper:#fff;--paper-soft:#fbfaf8;--ink:#29283a;--muted:#77768a;--line:#e9e6e1;--purple:#7461b5;--purple-soft:#f0edfa;--green:#287a55;--green-soft:#eaf6ef;--shadow:0 8px 26px rgba(49,43,74,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{max-width:1180px;margin:0 auto;padding:0 28px}
+header{height:72px;border-bottom:1px solid var(--line);background:rgba(247,246,242,.9);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:4;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:760;letter-spacing:-.45px}.brandmark{width:35px;height:35px;border-radius:12px;background:#e9e4f8;color:#64529f;display:grid;place-items:center;font-size:19px}
+.nav{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px}.nav a:hover{color:var(--purple)}
+.live{display:inline-flex;align-items:center;gap:7px;border:1px solid #dcece1;background:#f1f8f3;color:var(--green);padding:6px 10px;border-radius:99px;font-size:11px;font-weight:650}.live .ph{font-size:14px}
+.hero{padding:62px 0 32px;max-width:780px}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--purple);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:750}.hero h1{font-size:clamp(38px,5.8vw,58px);line-height:1.08;letter-spacing:-2.5px;margin:15px 0 13px;font-weight:760}.hero h1 span{color:var(--purple)}.hero p{max-width:660px;color:var(--muted);font-size:16px;margin:0}.hero-note{display:flex;align-items:center;gap:8px;margin-top:17px;font-size:12px;color:#777486}.hero-note .ph{font-size:16px;color:var(--purple)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:21px 0 37px}.stat{padding:15px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.stat b{display:block;font-size:22px;letter-spacing:-.6px}.stat span{font-size:12px;color:var(--muted)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:15px}.section-top h2{margin:0;font-size:21px;letter-spacing:-.55px}.section-top p{margin:3px 0 0;color:var(--muted);font-size:12px}.result-count{color:var(--muted);font-size:12px;white-space:nowrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:13px}.search{flex:1;min-width:220px;position:relative}.search .ph{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;color:#9692a4;pointer-events:none}.search input,.toolbar select{height:44px;border:1px solid #e2dfda;background:var(--paper);border-radius:11px;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}.search input{width:100%;padding:0 14px 0 42px}.toolbar select{min-width:160px;padding:0 34px 0 13px}.search input:focus,.toolbar select:focus{border-color:#a99bd5;box-shadow:0 0 0 3px #8e7ac51a}
+.tabs{display:flex;gap:7px;overflow:auto;padding:1px 0 18px}.tab{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid #e3e0dc;background:transparent;color:#6e6c7f;padding:7px 12px;border-radius:99px;cursor:pointer;font-size:12px;transition:.15s}.tab .ph{font-size:14px}.tab:hover,.tab.active{background:var(--purple-soft);border-color:#d7cfee;color:#64529f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:0 2px 8px rgba(43,39,59,.018);transition:transform .16s,border-color .16s,box-shadow .16s}.card:hover{transform:translateY(-2px);border-color:#d3cbe8;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:11px;min-width:0}.brand-icon{width:39px;height:39px;flex:0 0 39px;border:1px solid #eeece8;background:#faf9f7;border-radius:12px;display:grid;place-items:center;padding:8px}.brand-icon img{width:100%;height:100%;object-fit:contain}.brand-icon .fallback{font-size:21px;color:#89869a}.brand-icon img[hidden]+.fallback{display:block}.brand-icon .fallback:not([hidden]){display:block}.brand-text{min-width:0}.company{font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.model-name{font-size:16px;line-height:1.3;margin:2px 0 0;letter-spacing:-.3px;overflow-wrap:anywhere}.description{font-size:12px;line-height:1.5;color:#777689;margin:12px 0 14px;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:var(--paper-soft);border:1px solid #f0eeea;border-radius:10px;padding:9px 10px;min-width:0}.metric b{display:block;font-size:14px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric span{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#686579;background:#f6f5f2;border:1px solid #eceae5;border-radius:6px;padding:3px 7px}.tag .ph{font-size:12px}.tag.free{background:var(--green-soft);border-color:#d7ebde;color:var(--green)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #f0eeeb;margin-top:14px;padding-top:11px}.model-id{font-size:10px;color:#8c899b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:64%}.model-link{display:inline-flex;align-items:center;gap:4px;color:var(--purple);font-size:11px;font-weight:650;white-space:nowrap}.model-link:hover{text-decoration:underline}.empty{grid-column:1/-1;text-align:center;background:var(--paper);border:1px dashed #dedbd6;border-radius:14px;padding:48px 20px;color:var(--muted)}.empty .ph{display:block;font-size:26px;margin-bottom:8px;color:#9e96b9}
+.show-more-wrap{text-align:center;padding:22px 0 3px}.show-more{border:1px solid #ded9eb;background:#fff;color:#64529f;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:650;font-size:12px}.show-more:hover{background:var(--purple-soft)}
+.comparebar{display:none;position:sticky;bottom:14px;z-index:3;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;padding:12px 14px;background:#312b43;color:white;border:1px solid #51466d;border-radius:13px;box-shadow:0 10px 30px #24203225}.comparebar.show{display:flex}.comparebar span{font-size:12px}.compare-actions{display:flex;align-items:center;gap:8px}.comparebar button{border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:650}.clear-button{background:transparent;color:#e2dcef}.primary{background:#dcd3f5;color:#352a50}
+.method{display:grid;grid-template-columns:34px 1fr;gap:12px;margin:28px 0 0;padding:17px;background:#f0eee9;border:1px solid #e7e3dc;border-radius:13px}.method-icon{width:34px;height:34px;border-radius:10px;background:#e4def3;color:#6f5aa8;display:grid;place-items:center;font-size:18px}.method h3{font-size:13px;margin:0 0 3px}.method p{font-size:11px;color:#777486;margin:0;line-height:1.55}
+footer{border-top:1px solid var(--line);margin-top:42px;padding:20px 0 30px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--purple)}footer a:hover{text-decoration:underline}
+.modal{display:none;position:fixed;inset:0;background:rgba(35,32,46,.42);backdrop-filter:blur(3px);place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.dialog{width:min(850px,100%);max-height:82vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 22px 80px #28233730}.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:15px}.dialog h2{font-size:19px;margin:0}.dialog-sub{font-size:12px;color:var(--muted);margin:5px 0 0}.close{background:#f3f1ed;border:0;border-radius:9px;width:34px;height:34px;color:#575468;font-size:20px;cursor:pointer}.dialog table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12px}.dialog td,.dialog th{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top;min-width:100px}.dialog th{color:var(--muted);font-weight:600}.dialog td:first-child,.dialog th:first-child{min-width:115px;font-weight:650;color:#686579}.dialog-brand{display:flex;align-items:center;gap:7px}.dialog-brand .brand-icon{width:27px;height:27px;flex-basis:27px;border-radius:8px;padding:5px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.shell{padding:0 16px}header{height:64px}.nav{display:none}.hero{padding:43px 0 24px}.hero h1{letter-spacing:-1.7px}.stats{gap:7px;margin:16px 0 28px}.stat{padding:11px}.stat b{font-size:18px}.stat span{font-size:10px}.section-top{align-items:start;flex-direction:column;gap:5px}.result-count{white-space:normal}.grid{grid-template-columns:1fr}.toolbar select{flex:1;min-width:0}.comparebar{align-items:flex-start;flex-direction:column}.compare-actions{width:100%;justify-content:flex-end}.method{padding:13px}}
+</style>
+</head>
+<body>
+<header class="shell">
+<a class="brand" href="#"><span class="brandmark"><i class="ph-bold ph-sparkle"></i></span>ModelScope</a>
+<nav class="nav"><a href="#directory">Explore models</a><a href="#methodology">How it works</a><a href="https://openrouter.ai/models" target="_blank" rel="noreferrer">Data source <i class="ph ph-arrow-up-right"></i></a></nav>
+<span class="live" id="status"><i class="ph ph-circle-notch"></i> Loading models</span>
+</header>
+<main class="shell">
+<section class="hero">
+<div class="eyebrow"><i class="ph ph-sparkle"></i> A friendlier guide to AI</div>
+<h1>Find an AI model that<br><span>fits the way you work.</span></h1>
+<p>There are lots of AI models out there. ModelScope helps you see who makes them, what they’re good at, how much they cost, and which ones are worth comparing.</p>
+<div class="hero-note"><i class="ph ph-info"></i><span>Model details and prices come from a live public catalog. Prices can change.</span></div>
+</section>
+<section class="stats" aria-label="Catalog overview">
+<div class="stat"><b id="count">—</b><span>Models in the catalog</span></div>
+<div class="stat"><b id="providers">—</b><span>Companies represented</span></div>
+<div class="stat"><b id="updated">—</b><span>Last catalog refresh</span></div>
+</section>
+<section id="directory">
+<div class="section-top"><div><h2>Explore AI models</h2><p>Search by model or company, then narrow things down.</p></div><span class="result-count" id="results">Loading catalog…</span></div>
+<div class="toolbar">
+<div class="search"><i class="ph ph-magnifying-glass"></i><input id="q" type="search" placeholder="Search a model, company, or model ID…" aria-label="Search models"></div>
+<select id="provider" aria-label="Filter by company"><option value="">Every company</option></select>
+<select id="sort" aria-label="Sort models"><option value="name">Sort: A to Z</option><option value="context">Largest context window</option><option value="cheap">Lowest input cost</option></select>
+</div>
+<div class="tabs" id="tabs" aria-label="Filter by strength">
+<button class="tab active" data-cat=""><i class="ph ph-squares-four"></i> All models</button>
+<button class="tab" data-cat="reasoning"><i class="ph ph-brain"></i> Reasoning</button>
+<button class="tab" data-cat="coding"><i class="ph ph-code"></i> Coding</button>
+<button class="tab" data-cat="vision"><i class="ph ph-image"></i> Image input</button>
+<button class="tab" data-cat="free"><i class="ph ph-gift"></i> Free models</button>
+</div>
+<div class="grid" id="grid"><div class="empty"><i class="ph ph-circle-notch"></i>Getting the latest model list…</div></div>
+<div class="show-more-wrap" id="moreWrap" hidden><button class="show-more" id="showMore">Show more models</button></div>
+<div class="comparebar" id="comparebar"><span id="comparetext">No models selected</span><div class="compare-actions"><button class="clear-button" id="clear">Clear</button><button class="primary" id="compareopen"><i class="ph ph-scales"></i> Compare selected</button></div></div>
+</section>
+<section class="method" id="methodology">
+<div class="method-icon"><i class="ph ph-lightbulb"></i></div>
+<div><h3>How to read this page</h3><p><b>Context window</b> is how much text a model can work with in one request. <b>Input and output prices</b> are estimates per one million tokens, based on the catalog listing. The topic tags are helpful shortcuts inferred from model names and descriptions — they are not independent test scores. We’ll only add rankings when there are reliable, comparable benchmarks behind them.</p></div>
+</section>
+</main>
+<footer class="shell"><span>© 2026 ModelScope · Made to make AI models easier to understand.</span><span>Catalog data: <a href="https://openrouter.ai/docs#models" target="_blank" rel="noreferrer">OpenRouter API <i class="ph ph-arrow-up-right"></i></a> · <span id="synctime">Waiting for first update</span></span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="compareTitle"><div class="dialog"><div class="dialog-top"><div><h2 id="compareTitle">Compare models</h2><p class="dialog-sub">A side-by-side look at the details in the catalog.</p></div><button class="close" id="close" aria-label="Close comparison"><i class="ph ph-x"></i></button></div><div id="table"></div></div></div>
 <script>
-const API='https://openrouter.ai/api/v1/models';let models=[],chosen=new Set(),category='';
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const provider=m=>m.top_provider?.name||m.id.split('/')[0].replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-const price=v=>v==null?'—':Number(v)===0?'Free':'$'+(Number(v)*1e6).toFixed(Number(v)*1e6<.01?4:3);
-const tags=m=>{let s=(m.id+' '+m.name+' '+(m.description||'')).toLowerCase(),t=[];if(/reason|thinking|deepseek-r1|o1|o3|o4|qwq/.test(s))t.push('reasoning');if(/coder|coding|code|devstral/.test(s))t.push('coding');if(/vision|image|multimodal|gemini|claude|gpt-4o/.test(s)||/image/.test(m.architecture?.modality||''))t.push('vision');if(Number(m.pricing?.prompt)===0&&Number(m.pricing?.completion)===0)t.push('free');return t};
-function render(){let q=$('q').value.toLowerCase(),p=$('provider').value,arr=models.filter(m=>(!q||(m.name+' '+m.id+' '+(m.description||'')).toLowerCase().includes(q))&&(!p||provider(m)===p)&&(!category||tags(m).includes(category)));arr.sort((a,b)=>$('sort').value==='context'?(b.context_length||0)-(a.context_length||0):$('sort').value==='cheap'?Number(a.pricing?.prompt||0)-Number(b.pricing?.prompt||0):a.name.localeCompare(b.name));$('results').textContent=arr.length.toLocaleString()+' results';$('grid').innerHTML=arr.slice(0, ninety).map(m=>'<article class="card"><div class="provider">'+esc(provider(m))+'</div><h3>'+esc(m.name)+'</h3><div class="desc">'+esc((m.description||'No description available.').slice(0,125))+'</div><div class="metrics"><div class="metric"><b>'+Number(m.context_length||0).toLocaleString()+'</b><span>Context tokens</span></div><div class="metric"><b>'+price(m.pricing?.prompt)+'</b><span>Input / 1M tokens</span></div><div class="metric"><b>'+price(m.pricing?.completion)+'</b><span>Output / 1M tokens</span></div><div class="metric"><b>'+esc(m.architecture?.modality||'—')+'</b><span>Modalities</span></div></div><div class="tags">'+(tags(m).map(t=>'<span class="tag">'+t+'</span>').join('')||'<span class="tag">general</span>')+'</div><div class="foot"><span>'+esc(m.id)+'</span><button class="compare" data-id="'+esc(m.id)+'">'+(chosen.has(m.id)?'✓ Selected':'+ Compare')+'</button></div></article>').join('')||'<div class="empty">No models match. Try another search or filter.</div>';document.querySelectorAll('.compare').forEach(b=>b.onclick=()=>{if(chosen.has(b.dataset.id))chosen.delete(b.dataset.id);else if(chosen.size<4)chosen.add(b.dataset.id);render()});$('count').textContent=models.length.toLocaleString();$('providers').textContent=new Set(models.map(provider)).size.toLocaleString();$('comparetext').textContent=chosen.size+' of 4 models selected';$('comparebar').classList.toggle('show',chosen.size>0)}
-const ninety=90;
-async function load(){try{let r=await fetch(API);if(!r.ok)throw Error('API unavailable');let data=await r.json();models=(data.data||[]).filter(m=>m.id&&m.name);$('status').textContent='● Live catalog';}catch(e){models=[];$('status').textContent='● Catalog unavailable';$('grid').innerHTML='<div class="empty">The live catalog could not be reached. Check your connection and refresh.</div>';return}let ps=[...new Set(models.map(provider))].sort();$('provider').innerHTML='<option value="">All providers</option>'+ps.map(x=>'<option>'+esc(x)+'</option>').join('');let now=new Date();$('updated').textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('synctime').textContent='Synced '+now.toLocaleString();render()}
-$('q').oninput=render;$('provider').onchange=render;$('sort').onchange=render;$('tabs').onclick=e=>{let b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()};
-$('compareopen').onclick=()=>{let rows=[...chosen].map(id=>models.find(m=>m.id===id)).filter(Boolean);$('table').innerHTML='<table><tr><th>Specification</th>'+rows.map(m=>'<th>'+esc(m.name)+'</th>').join('')+'</tr>'+[['Provider',provider],['Model ID',m=>m.id],['Context',m=>Number(m.context_length||0).toLocaleString()],['Input / 1M',m=>price(m.pricing?.prompt)],['Output / 1M',m=>price(m.pricing?.completion)],['Modalities',m=>m.architecture?.modality||'—']].map(([k,f])=>'<tr><th>'+k+'</th>'+rows.map(m=>'<td>'+esc(f(m))+'</td>').join('')+'</tr>').join('')+'</table>';$('modal').classList.add('show')};$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};load();setInterval(load,900000);
-</script></body></html>
+const API='https://openrouter.ai/api/v1/models';
+const BRAND_MAP={
+'openai':{name:'OpenAI',slug:'openai'},
+'anthropic':{name:'Anthropic',slug:'anthropic'},
+'google':{name:'Google',slug:'google'},
+'google-ai-studio':{name:'Google',slug:'google'},
+'google-vertex':{name:'Google Cloud',slug:'googlecloud'},
+'deepseek':{name:'DeepSeek',slug:'deepseek'},
+'meta':{name:'Meta',slug:'meta'},
+'meta-llama':{name:'Meta',slug:'meta'},
+'x-ai':{name:'xAI',slug:'x'},
+'mistralai':{name:'Mistral AI',slug:'mistralai'},
+'microsoft':{name:'Microsoft',slug:'microsoft'},
+'amazon':{name:'Amazon',slug:'amazon'},
+'amazon-bedrock':{name:'Amazon',slug:'amazon'},
+'qwen':{name:'Qwen',slug:'alibabacloud'},
+'alibaba':{name:'Alibaba',slug:'alibabacloud'},
+'alibabacloud':{name:'Alibaba Cloud',slug:'alibabacloud'},
+'cohere':{name:'Cohere',slug:'cohere'},
+'perplexity':{name:'Perplexity',slug:'perplexity'},
+'nvidia':{name:'NVIDIA',slug:'nvidia'},
+'groq':{name:'Groq',slug:'groq'},
+'huggingface':{name:'Hugging Face',slug:'huggingface'},
+'bytedance':{name:'ByteDance',slug:'bytedance'},
+'bytedance-seed':{name:'ByteDance',slug:'bytedance'},
+'ibm':{name:'IBM',slug:'ibm'},
+'cerebras':{name:'Cerebras',slug:'cerebras'},
+'ai21':{name:'AI21 Labs',slug:'ai21'},
+'baidu':{name:'Baidu',slug:'baidu'},
+'minimax':{name:'MiniMax',slug:'minimax'},
+'z-ai':{name:'Z.ai',slug:'zhipu'},
+'moonshotai':{name:'Moonshot AI',slug:'moonshotai'},
+'reka':{name:'Reka AI',slug:'reka'},
+'writer':{name:'Writer',slug:'writer'},
+'databricks':{name:'Databricks',slug:'databricks'},
+'salesforce':{name:'Salesforce',slug:'salesforce'},
+'snowflake':{name:'Snowflake',slug:'snowflake'},
+'together':{name:'Together AI',slug:'togetherai'},
+'togetherai':{name:'Together AI',slug:'togetherai'},
+'fireworks':{name:'Fireworks AI',slug:'fireworks'},
+'deepinfra':{name:' deepinfra',slug:'deepinfra'},
+'01-ai':{name:'01.AI',slug:'01ai'},
+'upstage':{name:'Upstage',slug:'upstage'},
+'stepfun':{name:'StepFun',slug:'stepfun'},
+'novita':{name:'Novita AI',slug:'novita'},
+'nebius':{name:'Nebius',slug:'nebius'},
+'kwaipilot':{name:'Kuaishou',slug:'kuaishou'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brandFor=m=>{let prefix=String(m.id||'').split('/')[0].toLowerCase();if(BRAND_MAP[prefix])return BRAND_MAP[prefix];let readable=prefix.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'Independent provider';return{name:readable,slug:null}};
+const logoMarkup=b=>b.slug?'<img src="https://cdn.simpleicons.org/'+encodeURIComponent(b.slug)+'" alt="'+esc(b.name)+' logo" loading="lazy" onerror="this.hidden=true">':'';
+const brandBlock=b=>'<span class="brand-icon">'+logoMarkup(b)+'<i class="fallback ph ph-buildings" aria-hidden="true"></i></span>';
+const formatTokens=n=>{let v=Number(n||0);if(!v)return'Not listed';if(v>=1e6)return(v/1e6).toFixed(v%1e6===0?0:1)+'M';if(v>=1000)return Math.round(v/1000)+'K';return v.toLocaleString()};
+const formatPrice=v=>{if(v==null||v==='')return'Not listed';let p=Number(v)*1e6;if(!Number.isFinite(p))return'Not listed';if(p===0)return'Free';if(p<.01)return'Under $0.01';return'$'+p.toFixed(2)};
+const tags=m=>{let s=(m.id+' '+m.name+' '+(m.description||'')).toLowerCase(),t=[];if(/reason|thinking|deepseek-r1|(^|[^a-z])o[134]([^a-z]|$)|qwq/.test(s))t.push('reasoning');if(/coder|coding|code|devstral/.test(s))t.push('coding');if(/vision|image|multimodal|gemini|claude|gpt-4o/.test(s)||/image/.test(m.architecture?.modality||''))t.push('vision');if(Number(m.pricing?.prompt)===0&&Number(m.pricing?.completion)===0)t.push('free');return t};
+const tagInfo={reasoning:['brain','Reasoning'],coding:['code','Coding'],vision:['image','Image input'],free:['gift','Free']};
+let models=[],chosen=new Set(),category='',visibleLimit=90;
+function render(){
+let q=$('q').value.trim().toLowerCase(),p=$('provider').value;
+let arr=models.filter(m=>{let b=brandFor(m),search=(m.name+' '+m.id+' '+b.name+' '+(m.description||'')).toLowerCase();return(!q||search.includes(q))&&(!p||b.name===p)&&(!category||tags(m).includes(category))});
+arr.sort((a,b)=>$('sort').value==='context'?(b.context_length||0)-(a.context_length||0):$('sort').value==='cheap'?Number(a.pricing?.prompt||0)-Number(b.pricing?.prompt||0):a.name.localeCompare(b.name));
+$('results').textContent=arr.length.toLocaleString()+' '+(arr.length===1?'model':'models')+(arr.length>visibleLimit?' · showing '+visibleLimit:'');
+let shown=arr.slice(0,visibleLimit);
+$('grid').innerHTML=shown.map(m=>{
+let b=brandFor(m),t=tags(m),description=m.description||'No description has been added to the public catalog yet.';
+let tagHtml=t.length?t.map(k=>'<span class="tag '+(k==='free'?'free':'')+'"><i class="ph ph-'+tagInfo[k][0]+'"></i>'+tagInfo[k][1]+'</span>').join(''):'<span class="tag"><i class="ph ph-sparkle"></i> General use</span>';
+return '<article class="card"><div class="card-head">'+brandBlock(b)+'<div class="brand-text"><div class="company">'+esc(b.name)+'</div><h3 class="model-name">'+esc(m.name)+'</h3></div></div><p class="description">'+esc(description)+'</p><div class="metrics"><div class="metric"><b>'+formatTokens(m.context_length)+'</b><span>Context window</span></div><div class="metric"><b>'+formatPrice(m.pricing?.prompt)+'</b><span>Input · per 1M tokens</span></div><div class="metric"><b>'+formatPrice(m.pricing?.completion)+'</b><span>Output · per 1M tokens</span></div><div class="metric"><b>'+esc(m.architecture?.modality||'Not listed')+'</b><span>What it can work with</span></div></div><div class="tags">'+tagHtml+'</div><div class="card-foot"><span class="model-id" title="'+esc(m.id)+'">'+esc(m.id)+'</span><a class="model-link" href="https://openrouter.ai/'+encodeURIComponent(m.id).replace(/%2F/g,'/')+'" target="_blank" rel="noreferrer">Details <i class="ph ph-arrow-up-right"></i></a></div><button class="compare" data-id="'+esc(m.id)+'" aria-pressed="'+chosen.has(m.id)+'" style="margin-top:9px;border:1px solid #e8e4f0;background:'+(chosen.has(m.id)?'#f0edfa':'#fff')+';color:#65539e;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:650;cursor:pointer;width:100%"><i class="ph '+(chosen.has(m.id)?'ph-check':'ph-plus')+'"></i> '+(chosen.has(m.id)?'Added to comparison':'Add to compare')+'</button></article>'
+}).join('')||'<div class="empty"><i class="ph ph-magnifying-glass"></i>No models found. Try a different name or filter.</div>';
+document.querySelectorAll('.compare').forEach(btn=>btn.addEventListener('click',()=>{let id=btn.dataset.id;if(chosen.has(id))chosen.delete(id);else if(chosen.size<4)chosen.add(id);render()}));
+$('count').textContent=models.length.toLocaleString();$('providers').textContent=new Set(models.map(m=>brandFor(m).name)).size.toLocaleString();$('comparetext').textContent=chosen.size+' of 4 models selected';$('comparebar').classList.toggle('show',chosen.size>0);
+$('moreWrap').hidden=arr.length<=visibleLimit;$('showMore').textContent='Show more models ('+(arr.length-visibleLimit)+' remaining)';
+}
+function setStatus(ok){$('status').innerHTML=ok?'<i class="ph ph-check-circle"></i> Live catalog':'<i class="ph ph-warning-circle"></i> Could not refresh';$('status').style.color=ok?'var(--green)':'#9b6634';$('status').style.background=ok?'#f1f8f3':'#fff5e9';$('status').style.borderColor=ok?'#dcece1':'#f0dfc9'}
+async function load(){
+try{
+let r=await fetch(API,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('Catalog request failed');
+let data=await r.json();if(!Array.isArray(data.data))throw new Error('Unexpected catalog response');
+models=data.data.filter(m=>m.id&&m.name);setStatus(true);
+let providers=[...new Set(models.map(m=>brandFor(m).name))].sort((a,b)=>a.localeCompare(b));
+$('provider').innerHTML='<option value="">Every company</option>'+providers.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('');
+let now=new Date();$('updated').textContent=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('synctime').textContent='Updated '+now.toLocaleString();render();
+}catch(error){setStatus(false);$('grid').innerHTML='<div class="empty"><i class="ph ph-cloud-slash"></i><b>We couldn’t load the model list.</b><br>Check your connection and refresh the page. The directory uses live public data, so it needs an internet connection.</div>';$('results').textContent='Catalog unavailable'}
+}
+$('q').addEventListener('input',()=>{visibleLimit=90;render()});
+$('provider').addEventListener('change',()=>{visibleLimit=90;render()});
+$('sort').addEventListener('change',()=>{visibleLimit=90;render()});
+$('tabs').addEventListener('click',e=>{let btn=e.target.closest('[data-cat]');if(!btn)return;category=btn.dataset.cat;visibleLimit=90;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));render()});
+$('showMore').addEventListener('click',()=>{visibleLimit+=90;render()});
+$('clear').addEventListener('click',()=>{chosen.clear();render()});
+$('compareopen').addEventListener('click',()=>{
+let rows=[...chosen].map(id=>models.find(m=>m.id===id)).filter(Boolean);
+let specs=[['Company',m=>brandFor(m).name],['Model ID',m=>m.id],['Context window',m=>formatTokens(m.context_length)],['Input price / 1M',m=>formatPrice(m.pricing?.prompt)],['Output price / 1M',m=>formatPrice(m.pricing?.completion)],['Can work with',m=>m.architecture?.modality||'Not listed'],['Tags',m=>tags(m).map(x=>tagInfo[x][1]).join(', ')||'General use']];
+$('table').innerHTML='<table><thead><tr><th>Details</th>'+rows.map(m=>'<th><div class="dialog-brand">'+brandBlock(brandFor(m))+'<span>'+esc(m.name)+'</span></div></th>').join('')+'</tr></thead><tbody>'+specs.map(([label,fn])=>'<tr><th>'+label+'</th>'+rows.map(m=>'<td>'+esc(fn(m))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+$('modal').classList.add('show');
+});
+$('close').addEventListener('click',()=>$('modal').classList.remove('show'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('show')});
+load();setInterval(load,15*60*1000);
+</script>
+</body>
+</html>
