@@ -213,7 +213,7 @@ $('showMore').addEventListener('click',()=>{visibleLimit+=90;render()});
 $('clear').addEventListener('click',()=>{chosen.clear();render()});
 $('compareopen').addEventListener('click',()=>{
 let rows=[...chosen].map(id=>models.find(m=>m.id===id)).filter(Boolean);
-let specs=[['Company',m=>brandFor(m).name],['Model ID',m=>m.id],['Context window',m=>formatTokens(m.context_length)],['Input price / 1M',m=>formatPrice(m.pricing?.prompt)],['Output price / 1M',m=>formatPrice(m.pricing?.completion)],['Capabilities',m=>modalitySummary(m)],['Tags',m=>tags(m).map(x=>tagInfo[x][1]).join(', ')||'General use']];
+let specs=[['Company',m=>brandFor(m).name],['Model ID',m=>m.id],['Context window',m=>formatTokens(m.context_length)],['Input price / 1M',m=>formatPrice(m.pricing?.prompt)],['Output price / 1M',m=>formatPrice(m.pricing?.completion)],['Capabilities',m=>modalitySummary(m)],['Tags',m=>tags(m).map(x=>tagInfo[x][1]).join(', ')||'Not tagged']];
 $('table').innerHTML='<table><thead><tr><th>Details</th>'+rows.map(m=>'<th><div class="dialog-brand">'+brandBlock(brandFor(m))+'<span>'+esc(m.name)+'</span></div></th>').join('')+'</tr></thead><tbody>'+specs.map(([label,fn])=>'<tr><th>'+label+'</th>'+rows.map(m=>'<td>'+esc(fn(m))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 $('modal').classList.add('show');
 });
