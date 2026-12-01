@@ -138,7 +138,29 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const brandFor=m=>{let prefix=String(m.id||'').split('/')[0].toLowerCase();if(BRAND_MAP[prefix])return BRAND_MAP[prefix];let readable=prefix.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'Independent provider';return{name:readable,slug:null}};
 const brandBlock=b=>'<span class="brand-icon">'+(b.slug?'<img src="https://cdn.simpleicons.org/'+encodeURIComponent(b.slug)+'" alt="'+esc(b.name)+' logo" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">':'')+'<i class="fallback ph ph-buildings" aria-hidden="true" '+(b.slug?'hidden':'')+'></i></span>';
 const formatTokens=n=>{let v=Number(n||0);if(!v)return'Not listed';if(v>=1e6)return(v/1e6).toFixed(v%1e6===0?0:1)+'M';if(v>=1000)return Math.round(v/1000)+'K';return v.toLocaleString()};
-const formatPrice=v=>{if(v==null||v==='')return'Not listed';let p=Number(v)*1e6;if(!Number.isFinite(p))return'Not listed';if(p===0)return'Free';if(p<.01)return'Under $0.01';return'{let s=(m.id+' '+m.name+' '+(m.description||'')).toLowerCase(),t=[];if(/reason|thinking|deepseek-r1|(^|[^a-z])o[134]([^a-z]|$)|qwq/.test(s))t.push('reasoning');if(/coder|coding|code|devstral/.test(s))t.push('coding');if(/vision|image|multimodal|gemini|claude|gpt-4o/.test(s)||/image/.test(m.architecture?.modality||''))t.push('vision');if(Number(m.pricing?.prompt)===0&&Number(m.pricing?.completion)===0)t.push('free');return t};
+const formatPrice=v=>{if(v==null||v==='')return'Not listed';let p=Number(v)*1e6;if(!Number.isFinite(p))return'Not listed';if(p===0)return'Free';if(p<.01)return'Under $0.01';return'$'+p.toFixed(2)};
+const MODALITY_INFO={text:['text-aa','Text'],image:['image','Images'],audio:['waveform','Audio'],video:['video','Video'],file:['file-text','Files'],embeddings:['vector-three','Embeddings'],speech:['speaker-high','Speech'],transcription:['waveform','Transcription'],rerank:['list-checks','Reranking'],decisions:['brain','Decisions']};
+function getModalities(m){
+ let input=Array.isArray(m.architecture?.input_modalities)?m.architecture.input_modalities.slice():[];
+ let output=Array.isArray(m.architecture?.output_modalities)?m.architecture.output_modalities.slice():[];
+ if(!input.length||!output.length){
+  let raw=String(m.architecture?.modality||'');
+  let parts=raw.split(/(?:->|→)/);
+  if(!input.length&&parts[0])input=parts[0].split(/[+,]/).map(x=>x.trim()).filter(Boolean);
+  if(!output.length&&parts[1])output=parts[1].split(/[+,]/).map(x=>x.trim()).filter(Boolean);
+ }
+ return {input:[...new Set(input.map(x=>String(x).toLowerCase()))],output:[...new Set(output.map(x=>String(x).toLowerCase()))]};
+}
+function capabilityChips(items,direction){
+ if(!items.length)return '<span class="cap-empty">Not listed</span>';
+ return items.map(kind=>{let info=MODALITY_INFO[kind]||['circles-three','Other'];return '<span class="cap-chip"><i class="ph ph-'+info[0]+'"></i>'+info[1]+'</span>'}).join('');
+}
+function modalitySummary(m){
+ const mods=getModalities(m);
+ const names=a=>a.map(x=>(MODALITY_INFO[x]?.[1]||x)).join(', ')||'Not listed';
+ return names(mods.input)+' in · '+names(mods.output)+' out';
+}
+const tags=m=>{let s=(m.id+' '+m.name+' '+(m.description||'')).toLowerCase(),t=[];if(/reason|thinking|deepseek-r1|(^|[^a-z])o[134]([^a-z]|$)|qwq/.test(s))t.push('reasoning');if(/coder|coding|code|devstral/.test(s))t.push('coding');if(/vision|image|multimodal|gemini|claude|gpt-4o/.test(s)||/image/.test(m.architecture?.modality||''))t.push('vision');if(Number(m.pricing?.prompt)===0&&Number(m.pricing?.completion)===0)t.push('free');return t};
 const tagInfo={reasoning:['brain','Reasoning'],coding:['code','Coding'],vision:['image','Image input'],free:['gift','Free']};
 let models=[],chosen=new Set(),category='',visibleLimit=90;
 function render(){
@@ -239,75 +261,6 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').clas
 $('detailClose').addEventListener('click',()=>{$('detailModal').classList.remove('show');activeDetailId=''});
 $('detailModal').addEventListener('click',e=>{if(e.target===$('detailModal')){$('detailModal').classList.remove('show');activeDetailId=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('show');$('detailModal').classList.remove('show');activeDetailId=''}});
-load();setInterval(load,15*60*1000);
-</script>
-</body>
-</html>+p.toFixed(2)};
-const MODALITY_INFO={text:['text-aa','Text'],image:['image','Images'],audio:['waveform','Audio'],video:['video','Video'],file:['file-text','Files'],embeddings:['vector-three','Embeddings'],speech:['speaker-high','Speech'],transcription:['waveform','Transcription'],rerank:['list-checks','Reranking'],decisions:['brain','Decisions']};
-function getModalities(m){
- let input=Array.isArray(m.architecture?.input_modalities)?m.architecture.input_modalities.slice():[];
- let output=Array.isArray(m.architecture?.output_modalities)?m.architecture.output_modalities.slice():[];
- if(!input.length||!output.length){
-  let raw=String(m.architecture?.modality||'');
-  let parts=raw.split(/(?:->|→)/);
-  if(!input.length&&parts[0])input=parts[0].split(/[+,]/).map(x=>x.trim()).filter(Boolean);
-  if(!output.length&&parts[1])output=parts[1].split(/[+,]/).map(x=>x.trim()).filter(Boolean);
- }
- return {input:[...new Set(input.map(x=>String(x).toLowerCase()))],output:[...new Set(output.map(x=>String(x).toLowerCase()))]};
-}
-function capabilityChips(items,direction){
- if(!items.length)return '<span class="cap-empty">Not listed</span>';
- return items.map(kind=>{let info=MODALITY_INFO[kind]||['circles-three','Other'];return '<span class="cap-chip"><i class="ph ph-'+info[0]+'"></i>'+info[1]+'</span>'}).join('');
-}
-function modalitySummary(m){
- const mods=getModalities(m);
- const names=a=>a.map(x=>(MODALITY_INFO[x]?.[1]||x)).join(', ')||'Not listed';
- return names(mods.input)+' in · '+names(mods.output)+' out';
-}
-const tags=m=>{let s=(m.id+' '+m.name+' '+(m.description||'')).toLowerCase(),t=[];if(/reason|thinking|deepseek-r1|(^|[^a-z])o[134]([^a-z]|$)|qwq/.test(s))t.push('reasoning');if(/coder|coding|code|devstral/.test(s))t.push('coding');if(/vision|image|multimodal|gemini|claude|gpt-4o/.test(s)||/image/.test(m.architecture?.modality||''))t.push('vision');if(Number(m.pricing?.prompt)===0&&Number(m.pricing?.completion)===0)t.push('free');return t};
-const tagInfo={reasoning:['brain','Reasoning'],coding:['code','Coding'],vision:['image','Image input'],free:['gift','Free']};
-let models=[],chosen=new Set(),category='',visibleLimit=90;
-function render(){
-let q=$('q').value.trim().toLowerCase(),p=$('provider').value;
-let arr=models.filter(m=>{let b=brandFor(m),search=(m.name+' '+m.id+' '+b.name+' '+(m.description||'')).toLowerCase();return(!q||search.includes(q))&&(!p||b.name===p)&&(!category||tags(m).includes(category))});
-arr.sort((a,b)=>$('sort').value==='context'?(b.context_length||0)-(a.context_length||0):$('sort').value==='cheap'?Number(a.pricing?.prompt||0)-Number(b.pricing?.prompt||0):a.name.localeCompare(b.name));
-$('results').textContent=arr.length.toLocaleString()+' '+(arr.length===1?'model':'models')+(arr.length>visibleLimit?' · showing '+visibleLimit:'');
-let shown=arr.slice(0,visibleLimit);
-$('grid').innerHTML=shown.map(m=>{
-let b=brandFor(m),t=tags(m),description=m.description||'No description has been added to the public catalog yet.';
-let tagHtml=t.length?t.map(k=>'<span class="tag '+(k==='free'?'free':'')+'"><i class="ph ph-'+tagInfo[k][0]+'"></i>'+tagInfo[k][1]+'</span>').join(''):'<span class="tag"><i class="ph ph-sparkle"></i> General use</span>';
-return '<article class="card"><div class="card-head">'+brandBlock(b)+'<div class="brand-text"><div class="company">'+esc(b.name)+'</div><h3 class="model-name">'+esc(m.name)+'</h3></div></div><p class="description">'+esc(description)+'</p><div class="metrics"><div class="metric"><b>'+formatTokens(m.context_length)+'</b><span>Context window</span></div><div class="metric"><b>'+formatPrice(m.pricing?.prompt)+'</b><span>Input · per 1M tokens</span></div><div class="metric"><b>'+formatPrice(m.pricing?.completion)+'</b><span>Output · per 1M tokens</span></div><div class="metric"><b>'+esc(m.architecture?.modality||'Not listed')+'</b><span>What it can work with</span></div></div><div class="tags">'+tagHtml+'</div><div class="card-foot"><span class="model-id" title="'+esc(m.id)+'">'+esc(m.id)+'</span><a class="model-link" href="https://openrouter.ai/'+encodeURIComponent(m.id).replace(/%2F/g,'/')+'" target="_blank" rel="noreferrer">Details <i class="ph ph-arrow-up-right"></i></a></div><button class="compare" data-id="'+esc(m.id)+'" aria-pressed="'+chosen.has(m.id)+'" style="margin-top:9px;border:1px solid #e8e4f0;background:'+(chosen.has(m.id)?'#f0edfa':'#fff')+';color:#65539e;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:650;cursor:pointer;width:100%"><i class="ph '+(chosen.has(m.id)?'ph-check':'ph-plus')+'"></i> '+(chosen.has(m.id)?'Added to comparison':'Add to compare')+'</button></article>'
-}).join('')||'<div class="empty"><i class="ph ph-magnifying-glass"></i>No models found. Try a different name or filter.</div>';
-document.querySelectorAll('.compare').forEach(btn=>btn.addEventListener('click',()=>{let id=btn.dataset.id;if(chosen.has(id))chosen.delete(id);else if(chosen.size<4)chosen.add(id);render()}));
-$('count').textContent=models.length.toLocaleString();$('providers').textContent=new Set(models.map(m=>brandFor(m).name)).size.toLocaleString();$('comparetext').textContent=chosen.size+' of 4 models selected';$('comparebar').classList.toggle('show',chosen.size>0);
-$('moreWrap').hidden=arr.length<=visibleLimit;$('showMore').textContent='Show more models ('+(arr.length-visibleLimit)+' remaining)';
-}
-function setStatus(ok){$('status').innerHTML=ok?'<i class="ph ph-check-circle"></i> Live catalog':'<i class="ph ph-warning-circle"></i> Could not refresh';$('status').style.color=ok?'var(--green)':'#9b6634';$('status').style.background=ok?'#f1f8f3':'#fff5e9';$('status').style.borderColor=ok?'#dcece1':'#f0dfc9'}
-async function load(){
-try{
-let r=await fetch(API,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('Catalog request failed');
-let data=await r.json();if(!Array.isArray(data.data))throw new Error('Unexpected catalog response');
-models=data.data.filter(m=>m.id&&m.name);setStatus(true);
-let providers=[...new Set(models.map(m=>brandFor(m).name))].sort((a,b)=>a.localeCompare(b));
-$('provider').innerHTML='<option value="">Every company</option>'+providers.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('');
-let now=new Date();$('updated').textContent=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('synctime').textContent='Updated '+now.toLocaleString();render();
-}catch(error){setStatus(false);$('grid').innerHTML='<div class="empty"><i class="ph ph-cloud-slash"></i><b>We couldn’t load the model list.</b><br>Check your connection and refresh the page. The directory uses live public data, so it needs an internet connection.</div>';$('results').textContent='Catalog unavailable'}
-}
-$('q').addEventListener('input',()=>{visibleLimit=90;render()});
-$('provider').addEventListener('change',()=>{visibleLimit=90;render()});
-$('sort').addEventListener('change',()=>{visibleLimit=90;render()});
-$('tabs').addEventListener('click',e=>{let btn=e.target.closest('[data-cat]');if(!btn)return;category=btn.dataset.cat;visibleLimit=90;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));render()});
-$('showMore').addEventListener('click',()=>{visibleLimit+=90;render()});
-$('clear').addEventListener('click',()=>{chosen.clear();render()});
-$('compareopen').addEventListener('click',()=>{
-let rows=[...chosen].map(id=>models.find(m=>m.id===id)).filter(Boolean);
-let specs=[['Company',m=>brandFor(m).name],['Model ID',m=>m.id],['Context window',m=>formatTokens(m.context_length)],['Input price / 1M',m=>formatPrice(m.pricing?.prompt)],['Output price / 1M',m=>formatPrice(m.pricing?.completion)],['Can work with',m=>m.architecture?.modality||'Not listed'],['Tags',m=>tags(m).map(x=>tagInfo[x][1]).join(', ')||'General use']];
-$('table').innerHTML='<table><thead><tr><th>Details</th>'+rows.map(m=>'<th><div class="dialog-brand">'+brandBlock(brandFor(m))+'<span>'+esc(m.name)+'</span></div></th>').join('')+'</tr></thead><tbody>'+specs.map(([label,fn])=>'<tr><th>'+label+'</th>'+rows.map(m=>'<td>'+esc(fn(m))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-$('modal').classList.add('show');
-});
-$('close').addEventListener('click',()=>$('modal').classList.remove('show'));
-$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('show')});
 load();setInterval(load,15*60*1000);
 </script>
 </body>
